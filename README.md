@@ -279,5 +279,159 @@ Response:
 
 ---
 
+We use **JWT (JSON Web Token)** for **secure authentication and authorization** in web applications.
+
+Let’s break it down clearly 👇
+
+---
+
+# 🔐 What is JWT?
+
+JWT = **JSON Web Token**
+
+It is a **compact, secure token** that is sent between client and server to prove identity.
+
+Example JWT:
+
+```
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+It contains:
+
+1. Header
+2. Payload (user data)
+3. Signature
+
+---
+
+# 🎯 Why We Use JWT
+
+## 1️⃣ Stateless Authentication
+
+Traditional method (Session-based):
+
+* Server stores session in memory or database
+* Client stores only session ID
+
+JWT method:
+
+* Server does NOT store session
+* All user info is inside the token
+* Server only verifies the signature
+
+✔ Better for scalable systems
+✔ No session storage needed
+
+---
+
+## 2️⃣ Secure Communication
+
+JWT is digitally signed using a secret key.
+
+If someone modifies the token:
+
+👉 Signature verification fails
+👉 Access denied
+
+---
+
+## 3️⃣ Perfect for APIs
+
+JWT works very well with:
+
+* REST APIs
+* Mobile apps
+* React / Angular frontend
+* Microservices
+
+Because:
+
+* Token is sent in headers
+* No cookies required
+
+---
+
+## 4️⃣ Works Across Domains
+
+Sessions rely on cookies (same domain issues).
+JWT works with:
+
+```
+Authorization: Bearer <token>
+```
+
+So it works easily between frontend and backend on different domains.
+
+---
+
+# 🔄 How JWT Works (Step-by-Step)
+
+1. User logs in
+2. Server verifies credentials
+3. Server creates JWT
+4. Client stores token
+5. Client sends token in header:
+
+   ```
+   Authorization: Bearer <token>
+   ```
+6. Server verifies token
+7. Access granted
+
+---
+
+# 📦 What’s Inside JWT?
+
+Payload example:
+
+```json
+{
+  "sub": "admin",
+  "exp": 1712345678
+}
+```
+
+It can contain:
+
+* User ID
+* Username
+* Roles
+* Expiry time
+
+---
+
+# ⚡ JWT vs Sessions
+
+| Feature                | JWT       | Session      |
+| ---------------------- | --------- | ------------ |
+| Server storage         | ❌ No      | ✅ Yes        |
+| Scalable               | ✅ Yes     | ⚠️ Harder    |
+| Works for APIs         | ✅ Perfect | ❌ Less ideal |
+| Easy for microservices | ✅ Yes     | ❌ No         |
+
+---
+
+# 🚀 When Should You Use JWT?
+
+✅ REST APIs
+✅ Mobile apps
+✅ Microservices
+✅ Single Page Applications (React, Angular, Vue)
+
+---
+
+# ⚠️ When NOT to Use JWT
+
+❌ Very small apps
+❌ Traditional server-rendered apps
+❌ When you need instant logout (JWT is stateless)
+
+---
+
+# 🧠 Interview Answer (Short Version)
+
+> We use JWT for stateless, secure authentication in APIs.
+> It allows scalable systems without server-side session storage.
 
 
